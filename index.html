@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="Logo profissional Razão Clean com lupa.png">
+  <title>Razão Clean</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: "class" };
+  </script>
+</head>
+<body class="dark bg-slate-950 text-slate-100 min-h-screen">
+  <main class="max-w-7xl mx-auto p-6 space-y-6">
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">Razão Clean</h1>
+        <p class="text-sm text-slate-400">Teste inicial da limpeza do razão criado pelo Kadu Gonçalves</p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <input type="file" id="fileInput" accept=".xlsx,.xls" class="hidden" />
+
+        <button
+          id="selectFileBtn"
+          class="px-4 py-2 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-sm"
+        >
+          Selecionar arquivo
+        </button>
+
+        <button
+          id="runCleanBtn"
+          class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-semibold"
+        >
+          Iniciar limpeza
+        </button>
+
+        <button
+          id="downloadBtn"
+          disabled
+          class="px-4 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Baixar limpo
+        </button>
+      </div>
+    </header>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900 p-6 space-y-3">
+      <h2 class="text-lg font-semibold">Upload</h2>
+      <p id="fileName" class="text-sm text-cyan-300">Nenhum arquivo selecionado</p>
+      <p id="statusText" class="text-sm text-slate-400">Aguardando upload do arquivo.</p>
+    </section>
+
+    <section
+  id="summary"
+  class="hidden rounded-2xl border border-slate-800 bg-slate-900 p-6"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+      <p class="text-sm text-slate-400">Criação de colunas</p>
+      <div id="cardColunas" class="mt-4 flex items-center gap-3">
+        <span class="h-3 w-3 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="text-xl font-bold text-amber-300">Pendente</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+      <p class="text-sm text-slate-400">Linhas limpas</p>
+      <div id="cardLinhasLimpas" class="mt-4 flex items-center gap-3">
+        <span class="h-3 w-3 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="text-xl font-bold text-amber-300">Pendente</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+      <p class="text-sm text-slate-400">Contas e descrições feitas</p>
+      <div id="cardContasDescricoes" class="mt-4 flex items-center gap-3">
+        <span class="h-3 w-3 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="text-xl font-bold text-amber-300">Pendente</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+      <p class="text-sm text-slate-400">Linhas preenchidas</p>
+      <div id="cardLinhasPreenchidas" class="mt-4 flex items-center gap-3">
+        <span class="h-3 w-3 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="text-xl font-bold text-amber-300">Pendente</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+      <p class="text-sm text-slate-400">Teste de soma</p>
+      <div id="cardTesteSoma" class="mt-4 flex items-center gap-3">
+        <span class="h-3 w-3 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="text-xl font-bold text-amber-300">Pendente</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+   
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold">Razão limpo</h2>
+          <span class="text-xs px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-300">
+            Depois
+          </span>
+        </div>
+
+        <div id="totaisRazaoLimpo" class="mb-4 grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="text-sm text-slate-400">Total Débito</p>
+            <p id="totalDebito" class="text-2xl font-bold mt-2 text-slate-100">0,00</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="text-sm text-slate-400">Total Crédito</p>
+            <p id="totalCredito" class="text-2xl font-bold mt-2 text-slate-100">0,00</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="min-w-full text-sm">
+            <thead class="bg-slate-950 text-slate-300">
+              <tr>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">CONTA</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">DESCRIÇÃO</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">DATA</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">LOTE/SUB/DOC/LINHA</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">HISTORICO</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">C/PARTIDA</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">FILIAL DE ORIGEM</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">C CUSTO</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">ITEM CONTA</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">COD CL VAL</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">DEBITO</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">CREDITO</th>
+                <th class="text-left px-4 py-3 border-b border-slate-800 whitespace-nowrap">SALDO ATUAL</th>
+              </tr>
+            </thead>
+            <tbody id="cleanPreviewBody" class="bg-slate-900">
+              <tr>
+                <td class="px-4 py-3 text-slate-400" colspan="13">Sem dados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
